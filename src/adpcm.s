@@ -227,15 +227,9 @@ PA_play_sample:
 		ld e,0
 		rst RST_YM_WRITEA
 
-		; Stop sample if one's playing first
+		; Play sample. A key-on restarts a playing channel; a dump
+		; written just before it makes the YM2610 drop the key-on.
 		ld d,REG_PA_CTRL
-		or a,%10000000 ; Set dump bit
-		ld e,a
-		rst RST_YM_WRITEB
-
-		; Play sample
-		ld d,REG_PA_CTRL
-		and a,%01111111 ; Clear dump bit
 		ld e,a
 		rst RST_YM_WRITEB
 	pop af
